@@ -11,6 +11,10 @@ Standalone, local-first options-flow dashboard extracted from One Market Planner
 - Responsive dashboard and Live Simulation, light/dark themes, per-page settings, Paper Trading and in-app documentation.
 - Local CSV market archive and SQLite OI replay/paper ledgers. Read-only broker market data; no broker order placement.
 
+## Live volume interpretation
+
+Contract volume is the broker-reported cumulative volume when supplied; the app calculates observed increments between updates. It uses socket updates when available and falls back to option-chain snapshots otherwise. Buy/sell/unclassified flow is an estimate, not verified exchange aggressor volume: the live-socket heuristic compares the reported trade price with available bid/ask quotes, or with the previous price when quotes are unavailable. Snapshot-only increments remain unclassified unless the source provides a side. Update frequency and available fields depend on the broker feed.
+
 ## Screenshots
 
 ### In-app documentation
