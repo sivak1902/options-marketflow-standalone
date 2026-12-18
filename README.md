@@ -11,6 +11,10 @@ Standalone, local-first options-flow dashboard extracted from One Market Planner
 - Responsive dashboard and Live Simulation, light/dark themes, per-page settings, Paper Trading and in-app documentation.
 - Local CSV market archive and SQLite OI replay/paper ledgers. Read-only broker market data; no broker order placement.
 
+## Broker testing disclaimer
+
+The project has been tested using the FYERS API only. The other broker adapters are included in the code, but have not been validated end-to-end with live accounts. The automated test suite uses offline/mock checks and does not verify live broker connectivity, account entitlements, current API behavior, or data completeness. Treat other adapters as unverified and independently test them with an authorized account before relying on them.
+
 ## Requirements and launch
 
 - Python 3.10 or newer.
