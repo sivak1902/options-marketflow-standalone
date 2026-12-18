@@ -1,0 +1,37 @@
+# Python bytecode and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local runtime state, market data, databases and logs
+/data/*
+!/data/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.log
+logs/
+instrument_masters/
+broker_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
+*.zip

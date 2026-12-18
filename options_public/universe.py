@@ -1,0 +1,8 @@
+from zoneinfo import ZoneInfo
+IST=ZoneInfo("Asia/Kolkata")
+MEMBERS=['ADANIENT', 'ADANIPORTS', 'APOLLOHOSP', 'ASIANPAINT', 'AXISBANK', 'BAJAJ-AUTO', 'BAJAJFINSV', 'BAJFINANCE', 'BEL', 'BHARTIARTL', 'BSE', 'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'ETERNAL', 'GRASIM', 'HCLTECH', 'HDFCBANK', 'HDFCLIFE', 'HINDALCO', 'HINDUNILVR', 'ICICIBANK', 'INDIGO', 'INFY', 'ITC', 'JIOFIN', 'JSWSTEEL', 'KOTAKBANK', 'LT', 'M&M', 'MARUTI', 'MAXHEALTH', 'NESTLEIND', 'NTPC', 'ONGC', 'POWERGRID', 'RELIANCE', 'SBILIFE', 'SBIN', 'SHRIRAMFIN', 'SUNPHARMA', 'TATACONSUM', 'TATASTEEL', 'TCS', 'TECHM', 'TITAN', 'TMPV', 'TRENT', 'ULTRACEMCO']
+INDICES={"NSE:NIFTY50-INDEX":"NIFTY","NSE:NIFTYBANK-INDEX":"BANKNIFTY"}
+def catalogue():
+ return {"indices":[{"symbol":s,"name":n} for s,n in INDICES.items()],"fno_stocks":[{"symbol":"NSE:"+s+"-EQ","name":s} for s in MEMBERS]}
+def ticker(s):
+ return INDICES.get(s,s[4:-3])
