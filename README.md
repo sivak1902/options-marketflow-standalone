@@ -11,9 +11,7 @@ Standalone, local-first options-flow dashboard extracted from One Market Planner
 - Responsive dashboard and Live Simulation, light/dark themes, per-page settings, Paper Trading and in-app documentation.
 - Local CSV market archive and SQLite OI replay/paper ledgers. Read-only broker market data; no broker order placement.
 
-## Screenshots and walkthrough
-
-[Open or download the Options MarketFlow screen recording](options-marketflow-walkthrough.mp4).
+## Screenshots
 
 ### In-app documentation
 
