@@ -63,7 +63,15 @@ The default port is `5010`; set `OPTIONS_MARKETFLOW_PORT` to use another local p
 - Paper-trading ledger: `data/paper_trades.sqlite3` (created on use)
 - Broker SDK logs: `%LOCALAPPDATA%/OptionsMarketFlow/logs/` on Windows; the OS state directory on other systems.
 
-Archive files and databases are local runtime state, excluded from Git, and retained until manually removed. The CSV archive captures chain/contract snapshots; individual socket tick increments update live UI/pressure but are not individually archived. Unavailable broker fields remain unavailable; any estimates are identified in the UI. Broker credentials are held in process memory and must be entered again after restart; visual preferences are stored in browser local storage.
+Archive files and databases are local runtime state, excluded from Git, and retained until manually removed. The CSV archive captures chain/contract snapshots; individual socket tick increments update live UI/pressure but are not individually archived. Unavailable broker fields remain unavailable; any estimates are identified in the UI.
+
+### Broker API keys and access tokens
+
+- API keys and access tokens are submitted from **Settings** to the local app's `/connect` endpoint when you connect a broker.
+- Credentials are kept in the running server process's memory while connected. The app does not save them in project settings files or browser `localStorage`.
+- After a successful connection, the access-token input is cleared in the page. Disconnecting clears the active in-memory connection; restarting the app also removes credentials from memory, so enter them again to reconnect.
+- Browser `localStorage` is used for visual/UI preferences, not broker credentials.
+- Broker SDK logs are stored separately at the path above. Review and redact logs before sharing; SDK log contents can depend on the broker SDK and should not be assumed to be free of sensitive information.
 
 ## Testing
 
